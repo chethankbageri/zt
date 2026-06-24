@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nexus Talent — AI & Web3 Recruiting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cyan: #00f5d4;
+    --violet: #7b2fff;
+    --amber: #ffb347;
+    --bg: #04060f;
+    --bg2: #080d1e;
+    --bg3: #0d1430;
+    --text: #e8eaf6;
+    --muted: #5a6080;
+    --border: rgba(123,47,255,0.18);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Mono', monospace; background: var(--bg); color: var(--text); overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(123,47,255,0.4); border-radius: 3px; }
+
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse-ring { 0%,100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 0.8; transform: scale(1.08); } }
+  @keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+  .fade-up { opacity: 0; animation: fadeUp 0.75s ease forwards; }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+  .d5 { animation-delay: 0.7s; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    background: rgba(4,6,15,0.8);
+    flex-wrap: wrap; gap: 12px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 18px; letter-spacing: 0.15em;
+    cursor: pointer; color: #fff; text-decoration: none;
+  }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+  .nav-link {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); cursor: pointer; text-decoration: none;
+    transition: color 0.25s; padding: 4px 0;
+    border-bottom: 1px solid transparent;
+  }
+  .nav-link:hover, .nav-link.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+  .nav-cta {
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; padding: 8px 20px;
+    border: 1px solid var(--cyan); color: var(--cyan);
+    background: rgba(0,245,212,0.07); cursor: pointer;
+    transition: all 0.25s; text-transform: uppercase; text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--cyan); color: #04060f; }
+
+  /* HERO */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 100px 24px 60px;
+    overflow: hidden;
+  }
+  #hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .hero-inner { position: relative; z-index: 1; }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 28px;
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+  }
+  .eyebrow-line { flex: 1; max-width: 60px; height: 1px; background: var(--cyan); opacity: 0.4; }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 8rem);
+    font-weight: 800; line-height: 0.92;
+    letter-spacing: -0.02em; margin-bottom: 24px;
+  }
+  .hero-title .line1 { display: block; color: #fff; }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 55%, var(--amber) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-title .line3 {
+    font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400;
+    font-size: 0.65em; color: rgba(255,255,255,0.5);
+    letter-spacing: 0.01em; display: block; margin-top: 8px;
+    -webkit-text-fill-color: rgba(255,255,255,0.5);
+  }
+  .hero-sub {
+    max-width: 500px; margin: 0 auto 36px;
+    font-size: 13px; line-height: 1.9; color: var(--muted);
+  }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 12px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--violet), var(--cyan));
+    color: #fff; border: none; cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: transform 0.2s, box-shadow 0.3s; text-decoration: none;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(123,47,255,0.5); }
+  .btn-ghost {
+    font-family: 'Syne', sans-serif; font-weight: 600; font-size: 12px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 13px 32px;
+    border: 1px solid rgba(123,47,255,0.3); color: var(--text);
+    background: transparent; cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.25s; text-decoration: none;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+  .hero-ring {
+    position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
+  }
+  .hero-ring-1 { bottom: -80px; right: -80px; width: 400px; height: 400px; border: 1px solid rgba(123,47,255,0.12); animation: pulse-ring 4s ease-in-out infinite; }
+  .hero-ring-2 { bottom: -120px; right: -120px; width: 500px; height: 500px; border: 1px solid rgba(0,245,212,0.07); animation: pulse-ring 4s ease-in-out infinite 1s; }
+
+  /* TICKER */
+  .ticker-wrap {
+    overflow: hidden;
+    border-top: 1px solid rgba(123,47,255,0.2);
+    border-bottom: 1px solid rgba(123,47,255,0.2);
+    padding: 10px 0;
+    background: rgba(8,13,30,0.9);
+  }
+  .ticker-track {
+    display: flex; animation: ticker 34s linear infinite;
+    width: max-content;
+  }
+  .ticker-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 32px; font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); white-space: nowrap;
+  }
+  .ticker-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--cyan); flex-shrink: 0;
+  }
+
+  /* STATS */
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 1px; background: rgba(123,47,255,0.18);
+    border: 1px solid rgba(123,47,255,0.18);
+    margin: 0 48px;
+  }
+  .stat-card {
+    background: var(--bg2); padding: 36px 24px;
+    text-align: center; transition: background 0.3s;
+  }
+  .stat-card:hover { background: var(--bg3); }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 44px; font-weight: 800;
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stat-label {
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--muted); margin-top: 8px;
+  }
+
+  /* SECTIONS */
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 88px 48px; }
+  .section-tag { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--cyan); margin-bottom: 16px; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; line-height: 1.05; margin-bottom: 20px;
+  }
+  .section-body { font-size: 13px; line-height: 1.9; color: var(--muted); max-width: 500px; }
+
+  /* SERVICES */
+  #services { background: var(--bg); }
+  .serv-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1px; background: rgba(123,47,255,0.18);
+    border: 1px solid rgba(123,47,255,0.18); margin-top: 48px;
+  }
+  .serv-card {
+    background: var(--bg2); padding: 36px 28px;
+    transition: background 0.3s; position: relative;
+    overflow: hidden; cursor: default;
+  }
+  .serv-card:hover { background: var(--bg3); }
+  .serv-card:hover .serv-bottom-line { opacity: 1; }
+  .serv-num {
+    position: absolute; top: 24px; right: 24px;
+    font-family: 'Syne', sans-serif; font-size: 10px;
+    color: rgba(123,47,255,0.25); letter-spacing: 0.15em;
+  }
+  .serv-name {
+    font-family: 'Syne', sans-serif; font-size: 15px;
+    font-weight: 700; margin-bottom: 10px; color: #fff; margin-top: 16px;
+  }
+  .serv-desc { font-size: 12px; line-height: 1.85; color: var(--muted); }
+  .serv-bottom-line {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    opacity: 0; transition: opacity 0.3s;
+  }
+
+  /* PROCESS */
+  #process { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .step-row {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 24px 0; border-bottom: 1px solid rgba(123,47,255,0.15);
+  }
+  .step-num {
+    font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.15em; color: var(--muted); padding-top: 4px; min-width: 28px;
+  }
+  .step-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .step-body { font-size: 12px; line-height: 1.75; color: var(--muted); }
+  .visual-panel {
+    border: 1px solid rgba(123,47,255,0.25); background: var(--bg2);
+    aspect-ratio: 1; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .visual-panel canvas { width: 100%; height: 100%; display: block; }
+
+  /* ROLES */
+  #roles { background: var(--bg); }
+  .filter-row { display: flex; gap: 8px; margin-top: 32px; margin-bottom: 4px; flex-wrap: wrap; }
+  .filter-btn {
+    font-family: 'Syne', sans-serif; font-size: 10px; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 6px 16px;
+    border: 1px solid rgba(123,47,255,0.25); color: var(--muted);
+    background: transparent; cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .filter-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(0,245,212,0.08); }
+  .roles-list { margin-top: 20px; }
+  .role-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 28px;
+    background: var(--bg2); border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.22s; gap: 16px; margin-bottom: 1px;
+  }
+  .role-row:hover { background: var(--bg3); border-color: rgba(0,245,212,0.3); }
+  .role-row:hover .role-arrow { stroke: var(--cyan); transform: translateX(4px); }
+  .role-left { display: flex; align-items: center; gap: 20px; flex: 1; min-width: 0; }
+  .role-badge {
+    font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 4px 10px; flex-shrink: 0;
+  }
+  .badge-ai { border: 1px solid var(--cyan); color: var(--cyan); }
+  .badge-web3 { border: 1px solid var(--violet); color: var(--violet); }
+  .badge-defi { border: 1px solid var(--amber); color: var(--amber); }
+  .badge-other { border: 1px solid var(--muted); color: var(--muted); }
+  .role-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: #fff; }
+  .role-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .role-right { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+  .role-comp { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; color: var(--cyan); text-align: right; flex-shrink: 0; }
+  .role-arrow { transition: all 0.25s; }
+  .role-hidden { display: none; }
+
+  /* TESTIMONIALS */
+  #about { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 40px; }
+  .testi-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 28px; transition: border-color 0.3s; cursor: default;
+  }
+  .testi-card:hover { border-color: rgba(0,245,212,0.35); }
+  .testi-quote-mark { font-size: 28px; font-family: serif; margin-bottom: 8px; }
+  .testi-q {
+    font-family: 'Instrument Serif', serif; font-style: italic;
+    font-size: 15px; line-height: 1.75; color: rgba(255,255,255,0.88); margin-bottom: 20px;
+  }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-av {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 12px;
+    flex-shrink: 0;
+  }
+  .testi-name { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: #fff; }
+  .testi-role { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  /* CTA */
+  #cta { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .cta-inner {
+    max-width: 1200px; margin: 0 auto; padding: 80px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 48px; flex-wrap: wrap;
+  }
+  .cta-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; line-height: 1.1; margin-bottom: 16px;
+  }
+  .cta-sub { font-size: 13px; color: var(--muted); line-height: 1.75; max-width: 380px; }
+  .cta-form { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cta-input {
+    background: var(--bg); border: 1px solid rgba(123,47,255,0.25);
+    color: var(--text); padding: 12px 18px;
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    outline: none; flex: 1; min-width: 220px; transition: border-color 0.25s;
+  }
+  .cta-input:focus { border-color: var(--cyan); }
+  .cta-note { font-size: 10px; color: var(--muted); margin-top: 10px; }
+  .cta-success {
+    padding: 28px 32px; border: 1px solid var(--cyan);
+    background: rgba(0,245,212,0.07); text-align: center; display: none;
+  }
+  .cta-success-title { color: var(--cyan); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+  .cta-success-sub { color: var(--muted); font-size: 12px; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
+  }
+  .foot-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 0.15em; }
+  .foot-logo span { color: var(--cyan); }
+  .foot-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+  .foot-link {
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; cursor: pointer; transition: color 0.25s;
+  }
+  .foot-link:hover { color: var(--cyan); }
+  .foot-copy { font-size: 10px; color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .stat-grid { grid-template-columns: repeat(2,1fr); margin: 0 24px; }
+    .serv-grid { grid-template-columns: 1fr; }
+    .how-grid { grid-template-columns: 1fr; gap: 40px; }
+    .visual-panel { display: none; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .section-inner { padding: 60px 24px; }
+    footer { padding: 24px; flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: 1fr 1fr; margin: 0 16px; }
+    .stat-num { font-size: 32px; }
+    .role-row { flex-direction: column; align-items: flex-start; }
+    .role-comp { text-align: left; }
+    .cta-inner { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="nav-logo" href="#hero">NEXUS<span>.</span>TALENT</a>
+  <ul class="nav-links">
+    <li><a class="nav-link" href="#services">Services</a></li>
+    <li><a class="nav-link" href="#process">Process</a></li>
+    <li><a class="nav-link" href="#roles">Open Roles</a></li>
+    <li><a class="nav-link" href="#about">About</a></li>
+  </ul>
+  <a class="nav-cta" href="#cta">Submit a Role</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="eyebrow fade-up d1">
+      <span class="eyebrow-line"></span>
+      Elite Recruiting · AI &amp; Web3
+      <span class="eyebrow-line"></span>
+    </div>
+    <h1 class="hero-title">
+      <span class="line1 fade-up d2">BUILDING THE</span>
+      <span class="line2 fade-up d3">FUTURE TEAMS</span>
+      <span class="line3 fade-up d4">of AI, Web3 &amp; frontier tech</span>
+    </h1>
+    <p class="hero-sub fade-up d4">
+      We connect leading AI labs, Web3 protocols, and frontier tech companies with the rarest talent on the planet. No noise — just signal.
+    </p>
+    <div class="hero-btns fade-up d5">
+      <a class="btn-primary" href="#roles">Find Talent →</a>
+      <a class="btn-ghost" href="#roles">Browse Roles</a>
+    </div>
+  </div>
+  <div class="hero-ring hero-ring-1"></div>
+  <div class="hero-ring hero-ring-2"></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<!-- STATS -->
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-num" data-target="340" data-suffix="+">0+</div>
+    <div class="stat-label">Placements Made</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" data-target="92" data-suffix="%">0%</div>
+    <div class="stat-label">Retention Rate</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" data-target="18" data-suffix=" days">0 days</div>
+    <div class="stat-label">Avg. Time to Hire</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" data-target="60" data-suffix="+">0+</div>
+    <div class="stat-label">Partner Projects</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">Precision Recruiting<br/>for AI &amp; Frontier Tech</h2>
+    <p class="section-body">We don't post job ads and hope. We build deep talent maps across AI and Web3, run targeted searches, and close candidates who aren't even looking.</p>
+    <div class="serv-grid">
+
+      <div class="serv-card">
+        <div class="serv-num">01</div>
+        <svg viewBox="0 0 44 44" fill="none" width="44" height="44">
+          <circle cx="22" cy="22" r="18" stroke="#7b2fff" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M12 22 Q22 10 32 22 Q22 34 12 22Z" stroke="#00f5d4" stroke-width="1.5" fill="none"/>
+          <circle cx="22" cy="22" r="3" fill="#ffb347"/>
+        </svg>
+        <div class="serv-name">AI Research &amp; ML Engineering</div>
+        <div class="serv-desc">LLM researchers, alignment scientists, ML infra leads, and AI safety engineers. We source from leading AI labs, frontier startups, and top academic institutions.</div>
+        <div class="serv-bottom-line" style="background: linear-gradient(90deg, #00f5d4, transparent);"></div>
+      </div>
+
+      <div class="serv-card">
+        <div class="serv-num">02</div>
+        <svg viewBox="0 0 44 44" fill="none" width="44" height="44">
+          <rect x="8" y="10" width="28" height="20" rx="2" stroke="#7b2fff" stroke-width="1.5"/>
+          <line x1="14" y1="17" x2="30" y2="17" stroke="#7b2fff" stroke-width="1" opacity="0.5"/>
+          <line x1="14" y1="22" x2="24" y2="22" stroke="#00f5d4" stroke-width="1" opacity="0.5"/>
+          <circle cx="31" cy="32" r="5" fill="#7b2fff" opacity="0.18" stroke="#7b2fff" stroke-width="1"/>
+          <path d="M29.5 32 L31 30.5 L32.5 32 L31 33.5Z" fill="#7b2fff"/>
+        </svg>
+        <div class="serv-name">AI Product &amp; Applied AI</div>
+        <div class="serv-desc">Heads of AI, product managers for agentic systems, and applied AI engineers. We find the rare operators who translate model capability into real product.</div>
+        <div class="serv-bottom-line" style="background: linear-gradient(90deg, #7b2fff, transparent);"></div>
+      </div>
+
+      <div class="serv-card">
+        <div class="serv-num">03</div>
+        <svg viewBox="0 0 44 44" fill="none" width="44" height="44">
+          <polygon points="22,3 41,14 41,30 22,41 3,30 3,14" stroke="#00f5d4" stroke-width="1.5"/>
+          <polygon points="22,11 33,17.5 33,26.5 22,33 11,26.5 11,17.5" stroke="#7b2fff" stroke-width="1"/>
+          <circle cx="22" cy="22" r="4" fill="#00f5d4"/>
+        </svg>
+        <div class="serv-name">Protocol Engineering</div>
+        <div class="serv-desc">Solidity architects, ZK engineers, and consensus layer developers. We map every serious protocol builder in the space — active and passive.</div>
+        <div class="serv-bottom-line" style="background: linear-gradient(90deg, #00f5d4, transparent);"></div>
+      </div>
+
+      <div class="serv-card">
+        <div class="serv-num">04</div>
+        <svg viewBox="0 0 44 44" fill="none" width="44" height="44">
+          <rect x="8" y="8" width="28" height="28" rx="2" stroke="#ffb347" stroke-width="1.5"/>
+          <line x1="8" y1="18" x2="36" y2="18" stroke="#ffb347" stroke-width="1" opacity="0.4"/>
+          <line x1="18" y1="8" x2="18" y2="36" stroke="#ffb347" stroke-width="1" opacity="0.4"/>
+          <circle cx="28" cy="28" r="4" fill="#ffb347" opacity="0.6"/>
+        </svg>
+        <div class="serv-name">Executive Search</div>
+        <div class="serv-desc">CTOs, CPOs, and Heads of Growth for Series A+ AI and Web3 companies ready to build their leadership layer and scale.</div>
+        <div class="serv-bottom-line" style="background: linear-gradient(90deg, #ffb347, transparent);"></div>
+      </div>
+
+      <div class="serv-card">
+        <div class="serv-num">05</div>
+        <svg viewBox="0 0 44 44" fill="none" width="44" height="44">
+          <circle cx="22" cy="22" r="12" stroke="#7b2fff" stroke-width="1.5"/>
+          <circle cx="22" cy="22" r="6" stroke="#7b2fff" stroke-width="1" opacity="0.5"/>
+          <line x1="22" y1="4" x2="22" y2="40" stroke="#7b2fff" stroke-width="0.8" opacity="0.3"/>
+          <line x1="4" y1="22" x2="40" y2="22" stroke="#7b2fff" stroke-width="0.8" opacity="0.3"/>
+          <circle cx="22" cy="22" r="2.5" fill="#7b2fff"/>
+        </svg>
+        <div class="serv-name">DeFi Specialists</div>
+        <div class="serv-desc">Quants, smart contract auditors, and liquidity strategy leads for DeFi protocols moving serious TVL. Deep network, fast turnaround.</div>
+        <div class="serv-bottom-line" style="background: linear-gradient(90deg, #7b2fff, transparent);"></div>
+      </div>
+
+      <div class="serv-card">
+        <div class="serv-num">06</div>
+        <svg viewBox="0 0 44 44" fill="none" width="44" height="44">
+          <rect x="6" y="14" width="14" height="20" rx="1" stroke="#ffb347" stroke-width="1.5"/>
+          <rect x="24" y="8" width="14" height="26" rx="1" stroke="#00f5d4" stroke-width="1.5"/>
+          <line x1="13" y1="8" x2="13" y2="14" stroke="#ffb347" stroke-width="1"/>
+          <line x1="31" y1="4" x2="31" y2="8" stroke="#00f5d4" stroke-width="1"/>
+        </svg>
+        <div class="serv-name">Talent Intelligence</div>
+        <div class="serv-desc">Competitive talent mapping and compensation benchmarking across AI and Web3 verticals. Know who's hireable before you even post a role.</div>
+        <div class="serv-bottom-line" style="background: linear-gradient(90deg, #ffb347, transparent);"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <div class="how-grid">
+      <div>
+        <div class="section-tag">Our Process</div>
+        <h2 class="section-title">Signal over<br/>noise. Always.</h2>
+        <p class="section-body" style="margin-bottom: 32px;">Fast, precise, and discrete. We move at the speed of the protocols we serve.</p>
+        <div>
+          <div class="step-row">
+            <div class="step-num">01</div>
+            <div>
+              <div class="step-title">Deep Brief</div>
+              <div class="step-body">We spend time understanding your team, culture, tech stack, and the specific signal you need in a hire — not just the job spec.</div>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">02</div>
+            <div>
+              <div class="step-title">Network Activation</div>
+              <div class="step-body">Our network spans 5,000+ verified AI researchers, ML engineers, and Web3 builders. Most of our candidates aren't on any job board.</div>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">03</div>
+            <div>
+              <div class="step-title">Curated Shortlist</div>
+              <div class="step-body">You get 3–5 pre-qualified, deeply assessed candidates — not 40 CVs and a prayer. We respect your time.</div>
+            </div>
+          </div>
+          <div class="step-row" style="border-bottom: none;">
+            <div class="step-num">04</div>
+            <div>
+              <div class="step-title">Close &amp; Onboard</div>
+              <div class="step-body">We manage offers, counter-offers, and the first 90 days. Our 92% retention rate speaks for itself.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="visual-panel">
+        <canvas id="node-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN ROLES -->
+<section id="roles">
+  <div class="section-inner">
+    <div class="section-tag">Open Positions</div>
+    <h2 class="section-title">Live Roles We're<br/>Hiring For Now</h2>
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="All">All</button>
+      <button class="filter-btn" data-filter="AI">AI</button>
+      <button class="filter-btn" data-filter="Web3">Web3</button>
+      <button class="filter-btn" data-filter="DeFi">DeFi</button>
+      <button class="filter-btn" data-filter="Other">Other</button>
+    </div>
+    <div class="roles-list" id="roles-list"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-tag">What They Say</div>
+    <h2 class="section-title">Trusted by<br/>Teams Who Ship</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-quote-mark" style="color: rgba(0,245,212,0.27);">"</div>
+        <p class="testi-q">Nexus found our LLM infrastructure lead in 14 days. Three other firms had been looking for months. They clearly know the AI talent market better than anyone.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background: rgba(0,245,212,0.13); color: #00f5d4;">PV</div>
+          <div>
+            <div class="testi-name">Priya V.</div>
+            <div class="testi-role">VP Engineering · Series B AI Co.</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote-mark" style="color: rgba(123,47,255,0.27);">"</div>
+        <p class="testi-q">The shortlist had 4 candidates — all four were interview-ready. We hired two of them. That's unprecedented in this market for senior AI roles.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background: rgba(123,47,255,0.13); color: #7b2fff;">SR</div>
+          <div>
+            <div class="testi-name">Sofia R.</div>
+            <div class="testi-role">Head of People · AI Research Lab</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote-mark" style="color: rgba(255,179,71,0.27);">"</div>
+        <p class="testi-q">They placed our Head of ZK Engineering and our ML lead in the same quarter. Different talent pools, same precision. Genuinely impressive.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background: rgba(255,179,71,0.13); color: #ffb347;">ML</div>
+          <div>
+            <div class="testi-name">Marcus L.</div>
+            <div class="testi-role">CTO · Layer 2 Protocol</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <div>
+      <div class="section-tag">Get Started</div>
+      <h2 class="cta-title">Ready to hire the<br/>best in AI &amp; Web3?</h2>
+      <p class="cta-sub">Tell us what you're building and we'll tell you who you need. First call is always free.</p>
+    </div>
+    <div>
+      <div id="cta-success" class="cta-success">
+        <div class="cta-success-title">✓ We'll be in touch shortly</div>
+        <div class="cta-success-sub">Expect a reply within 24 hours.</div>
+      </div>
+      <div id="cta-form-wrap">
+        <div class="cta-form">
+          <input class="cta-input" id="cta-email" type="email" placeholder="your@protocol.xyz"/>
+          <button class="btn-primary" id="cta-submit">Let's Talk →</button>
+        </div>
+        <p class="cta-note">Or DM us on Telegram: @nexustalent</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">NEXUS<span>.</span>TALENT</div>
+  <ul class="foot-links">
+    <li><a class="foot-link" href="#services">Services</a></li>
+    <li><a class="foot-link" href="#roles">Open Roles</a></li>
+    <li><a class="foot-link" href="#about">For Candidates</a></li>
+    <li><a class="foot-link" href="#">Privacy</a></li>
+  </ul>
+  <div class="foot-copy">© 2025 Nexus Talent. All rights reserved.</div>
+</footer>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const CYAN = "#00f5d4", VIOLET = "#7b2fff", AMBER = "#ffb347";
+
+const roles = [
+  { id:1, tag:"AI",    title:"LLM Alignment Researcher",         meta:"San Francisco · Full-time · AI Safety Lab",       comp:"$350–450k + equity" },
+  { id:2, tag:"AI",    title:"ML Infrastructure Lead",           meta:"New York · Hybrid · Series B AI Startup",         comp:"$320–420k + equity" },
+  { id:3, tag:"AI",    title:"AI Safety Policy Lead",            meta:"Washington DC · Full-time · AI Policy Lab",       comp:"$200–280k + equity" },
+  { id:4, tag:"AI",    title:"Head of AI Product — Agentic Systems", meta:"Remote · Full-time · Series A AI Co.",        comp:"$280–360k + equity" },
+  { id:5, tag:"Web3",  title:"Senior ZK Protocol Engineer",      meta:"Remote · Full-time · Layer 2 Protocol",           comp:"$280–340k + tokens" },
+  { id:6, tag:"Web3",  title:"Cryptography Engineer (MPC/FHE)", meta:"Remote · Full-time · Privacy Protocol",           comp:"$300–380k + tokens" },
+  { id:7, tag:"Web3",  title:"Consensus Layer Researcher",       meta:"Remote · Full-time · L1 Protocol",               comp:"$260–320k + tokens" },
+  { id:8, tag:"DeFi",  title:"DeFi Quant Strategist",           meta:"Remote · Full-time · Top-10 DEX Protocol",        comp:"$220–300k + tokens" },
+  { id:9, tag:"Other", title:"CTO — AI Agents On-Chain",         meta:"Remote · Full-time · Stealth Stage",             comp:"Equity-first package" },
+];
+
+const badgeClass = { AI:"badge-ai", Web3:"badge-web3", DeFi:"badge-defi", Other:"badge-other" };
+
+// ─── PARTICLE CANVAS ─────────────────────────────────────────────────────────
+(function initParticles() {
+  const canvas = document.getElementById("particle-canvas");
+  const ctx = canvas.getContext("2d");
+  const particles = [];
+  function resize() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+  resize();
+  window.addEventListener("resize", resize);
+  class P {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.vx = (Math.random() - 0.5) * 0.3;
+      this.vy = (Math.random() - 0.5) * 0.3;
+      this.r = Math.random() * 1.4 + 0.3;
+      this.c = Math.random() > 0.5 ? "0,245,212" : "123,47,255";
+      this.a = Math.random() * 0.5 + 0.1;
+    }
+    update() {
+      this.x += this.vx; this.y += this.vy;
+      if (this.x < 0) this.x = canvas.width;
+      if (this.x > canvas.width) this.x = 0;
+      if (this.y < 0) this.y = canvas.height;
+      if (this.y > canvas.height) this.y = 0;
+    }
+    draw() {
+      ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${this.c},${this.a})`; ctx.fill();
+    }
+  }
+  for (let i = 0; i < 100; i++) particles.push(new P());
+  function anim() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const d = Math.sqrt(dx*dx + dy*dy);
+        if (d < 130) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(0,245,212,${(1 - d/130) * 0.08})`;
+          ctx.lineWidth = 0.5; ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(anim);
+  }
+  anim();
+})();
+
+// ─── NODE CANVAS ─────────────────────────────────────────────────────────────
+(function initNodeCanvas() {
+  const canvas = document.getElementById("node-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const labels = ["AI Labs", "Web3", "LLM", "DeFi", "ML Infra", "ZK"];
+  let t = 0;
+  function setup() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+  setup();
+  function anim() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    t += 0.016;
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const R = Math.min(canvas.width, canvas.height) * 0.34;
+    const nodes = labels.map((l, i) => {
+      const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
+      return { x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R, label: l, idx: i };
+    });
+    nodes.forEach((n, i) => {
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(n.x, n.y);
+      const g = ctx.createLinearGradient(cx, cy, n.x, n.y);
+      g.addColorStop(0, "rgba(0,245,212,0.45)"); g.addColorStop(1, "rgba(123,47,255,0.08)");
+      ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.stroke();
+      const pp = (Math.sin(t * 1.6 + i) * 0.5 + 0.5);
+      const px = cx + (n.x - cx) * pp, py = cy + (n.y - cy) * pp;
+      ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0,245,212,0.95)"; ctx.fill();
+    });
+    nodes.forEach(n => {
+      const pulse = Math.sin(t * 2.2 + n.idx * 0.9) * 4;
+      const rg = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 24 + pulse);
+      rg.addColorStop(0, "rgba(123,47,255,0.35)"); rg.addColorStop(1, "transparent");
+      ctx.beginPath(); ctx.arc(n.x, n.y, 24 + pulse, 0, Math.PI * 2);
+      ctx.fillStyle = rg; ctx.fill();
+      ctx.beginPath(); ctx.arc(n.x, n.y, 11, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(123,47,255,0.9)"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = "rgba(8,13,30,0.95)"; ctx.fill();
+      ctx.font = "600 9px monospace"; ctx.fillStyle = "rgba(0,245,212,0.95)";
+      ctx.textAlign = "center"; ctx.fillText(n.label, n.x, n.y + 26);
+    });
+    const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 48);
+    cg.addColorStop(0, "rgba(0,245,212,0.18)"); cg.addColorStop(1, "transparent");
+    ctx.beginPath(); ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+    ctx.fillStyle = cg; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(0,245,212,0.95)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "rgba(4,6,15,0.95)"; ctx.fill();
+    ctx.font = "bold 9px monospace"; ctx.fillStyle = "#00f5d4";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("NEXUS", cx, cy);
+    requestAnimationFrame(anim);
+  }
+  anim();
+})();
+
+// ─── TICKER ───────────────────────────────────────────────────────────────────
+(function initTicker() {
+  const items = ["LLM Research","AI Alignment","ML Infrastructure","AI Product","Protocol Engineering","ZK Cryptography","DeFi Quants","Applied AI","AI Safety","Agentic Systems","Smart Contract Engineering","AI Agents","Consensus Layer","Foundation Model Training"];
+  const all = [...items, ...items];
+  const track = document.getElementById("ticker-track");
+  all.forEach(t => {
+    const div = document.createElement("div");
+    div.className = "ticker-item";
+    div.innerHTML = `<span class="ticker-dot"></span>${t}`;
+    track.appendChild(div);
+  });
+})();
+
+// ─── ANIMATED COUNTERS ────────────────────────────────────────────────────────
+(function initCounters() {
+  const els = document.querySelectorAll(".stat-num[data-target]");
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting || e.target._started) return;
+      e.target._started = true;
+      const target = +e.target.dataset.target;
+      const suffix = e.target.dataset.suffix || "";
+      const dur = 1800, start = performance.now();
+      function step(now) {
+        const p = Math.min((now - start) / dur, 1);
+        const val = Math.round(p * target);
+        e.target.textContent = val + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.5 });
+  els.forEach(el => obs.observe(el));
+})();
+
+// ─── ROLES FILTER ─────────────────────────────────────────────────────────────
+function renderRoles(filter) {
+  const list = document.getElementById("roles-list");
+  list.innerHTML = "";
+  const filtered = filter === "All" ? roles : roles.filter(r => r.tag === filter);
+  filtered.forEach(r => {
+    const row = document.createElement("div");
+    row.className = "role-row";
+    row.innerHTML = `
+      <div class="role-left">
+        <span class="role-badge ${badgeClass[r.tag]}">${r.tag}</span>
+        <div>
+          <div class="role-title">${r.title}</div>
+          <div class="role-meta">${r.meta}</div>
+        </div>
+      </div>
+      <div class="role-right">
+        <div class="role-comp">${r.comp}</div>
+        <svg class="role-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a6080" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </div>`;
+    row.addEventListener("mouseenter", () => row.querySelector(".role-arrow").setAttribute("stroke", CYAN));
+    row.addEventListener("mouseleave", () => row.querySelector(".role-arrow").setAttribute("stroke", "#5a6080"));
+    list.appendChild(row);
+  });
+}
+renderRoles("All");
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderRoles(btn.dataset.filter);
+  });
+});
+
+// ─── CTA FORM ────────────────────────────────────────────────────────────────
+document.getElementById("cta-submit").addEventListener("click", () => {
+  const email = document.getElementById("cta-email").value.trim();
+  if (!email) return;
+  document.getElementById("cta-form-wrap").style.display = "none";
+  document.getElementById("cta-success").style.display = "block";
+});
+document.getElementById("cta-email").addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("cta-submit").click();
+});
+
+// ─── NAV ACTIVE STATE ─────────────────────────────────────────────────────────
+const sections = ["services","process","roles","about","cta"];
+const navLinks = document.querySelectorAll(".nav-link");
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => {
+        l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+</script>
+</body>
+</html>
